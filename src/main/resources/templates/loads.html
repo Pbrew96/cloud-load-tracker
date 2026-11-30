@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Driver Load Tracker</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <main class="container py-4">
+        <h1>Driver Load Tracker</h1>
+        <h2 class="h4 mt-4">Load List</h2>
+				<a th:href="@{/loads/new}" class="btn btn-primary mb-3">Add Load</a>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Load Number</th>
+                        <th scope="col">Origin</th>
+                        <th scope="col">Destination</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(loads)}">
+                        <td colspan="4">No loads yet.</td>
+                    </tr>
+                    <tr th:each="load : ${loads}">
+						<td>
+						    <a th:href="@{/loads/{id}(id=${load.id()})}"
+						       th:text="${load.loadNumber()}"></a>
+						</td>
+                        <td th:text="${load.origin()}"></td>
+                        <td th:text="${load.destination()}"></td>
+                        <td th:text="${load.status()}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
